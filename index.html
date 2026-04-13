@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vantage Homes | Premium Real Estate</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Custom Pill Navbar styling */
+        .glass-nav {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.9) 0%, rgba(15, 118, 110, 0.95) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.2);
+        }
+
+        /* Dark Premium Cards for AI Section */
+        .premium-card {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            color: white;
+        }
+
+        /* Smooth inputs */
+        .premium-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .premium-input:focus {
+            outline: none;
+            border-color: #10b981;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Property Card Hover Effects */
+        .property-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .property-img {
+            transition: transform 0.6s ease;
+        }
+        .property-card:hover .property-img {
+            transform: scale(1.05);
+        }
+
+        /* Loader Animation */
+        .loader {
+            border: 4px solid rgba(255,255,255,0.1);
+            border-left-color: #10b981;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Pill Shaped Sticky Navbar -->
+    <nav class="fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] max-w-5xl glass-nav rounded-full z-50 px-6 py-4 flex items-center justify-between transition-all duration-300">
+        <div class="flex items-center gap-2 cursor-pointer text-white">
+            <i class="ph-fill ph-buildings text-3xl text-emerald-300"></i>
+            <span class="text-xl font-bold tracking-wide">Vantage Homes</span>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 text-white/90 text-sm font-medium">
+            <a href="#home" class="hover:text-emerald-300 transition-colors">Home</a>
+            <a href="#valuation" class="hover:text-emerald-300 transition-colors">AI Valuation</a>
+            <a href="#benefits" class="hover:text-emerald-300 transition-colors">Benefits</a>
+            <a href="#properties" class="hover:text-emerald-300 transition-colors">Properties</a>
+        </div>
+
+        <!-- CTA and Mobile Menu -->
+        <div class="flex items-center gap-4">
+            <a href="#contact" class="hidden md:block bg-white text-emerald-900 px-6 py-2 rounded-full font-semibold text-sm hover:bg-emerald-100 transition-colors shadow-lg shadow-white/20">
+                Contact Us
+            </a>
+            <button class="md:hidden text-white text-2xl">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-12 px-6 lg:px-16 overflow-hidden">
+        <div class="absolute inset-0 z-[-1] bg-gradient-to-br from-white to-slate-100"></div>
+
+        <!-- Decorative blobs -->
+        <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-emerald-200/40 blur-3xl z-[-1]"></div>
+        <div class="absolute bottom-10 left-[-10%] w-[400px] h-[400px] rounded-full bg-teal-200/30 blur-3xl z-[-1]"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Left Text Content -->
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold mb-6 shadow-sm border border-emerald-200">
+                    <i class="ph-fill ph-sparkle mr-1"></i> AI-Powered Real Estate
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight text-slate-900 mb-6">
+                    Find Your <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Dream Home</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-md">
+                    Experience luxury living with Vantage Homes. Use our advanced Machine Learning model to discover fair market prices instantly.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#valuation" class="px-8 py-4 rounded-full bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-500/30 hover:-translate-y-1 hover:shadow-xl hover:bg-emerald-700 transition-all">
+                        Check Property Value
+                    </a>
+                    <a href="#properties" class="px-8 py-4 rounded-full bg-white text-slate-700 font-semibold shadow-md border border-slate-200 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        Explore <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="relative w-full h-[500px] lg:h-[650px] rounded-[2.5rem] overflow-hidden shadow-2xl" data-aos="fade-left" data-aos-duration="1200">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Modern Luxury Home" class="w-full h-full object-cover">
+                <!-- Overlay Card -->
+                <div class="absolute bottom-8 left-8 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center gap-4 animate-bounce">
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                        <i class="ph-fill ph-check-circle text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Verified Property</p>
+                        <p class="text-sm font-bold text-slate-900">Beverly Hills Estate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ML Prediction Section (CORE FEATURE) -->
+    <section id="valuation" class="py-20 px-6 lg:px-16 bg-slate-900 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Intelligent Property Valuation</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Powered by our custom XGBoost Ensemble Model, get real-time price predictions based on market trends and property features.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+
+                <!-- Input Form Panel -->
+                <div class="lg:col-span-2 premium-card rounded-3xl p-8" data-aos="fade-right">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="ph-fill ph-sliders-horizontal text-emerald-400"></i> Smart Input
+                    </h3>
+
+                    <form id="prediction-form" class="space-y-5">
+                        <!-- City Dropdown -->
+                        <div>
+                            <label class="block text-sm text-slate-300 mb-1">City / Location</label>
+                            <select id="city" class="w-full premium-input rounded-xl px-4 py-3 appearance-none">
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Pune">Pune</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- Area Input -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">Area (Sq.ft)</label>
+                                <input type="number" id="area" value="1400" class="w-full premium-input rounded-xl px-4 py-3" required>
+                            </div>
+                            <!-- Age Input -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">Age (Years)</label>
+                                <input type="number" id="age" value="5" class="w-full premium-input rounded-xl px-4 py-3" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4">
+                            <!-- BHK Input -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">BHK</label>
+                                <input type="number" id="bhk" value="3" class="w-full premium-input rounded-xl px-4 py-3" required>
+                            </div>
+                            <!-- Bathrooms Input -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">Baths</label>
+                                <input type="number" id="bathrooms" value="3" class="w-full premium-input rounded-xl px-4 py-3" required>
+                            </div>
+                            <!-- Floors Input -->
+                            <div>
+                                <label class="block text-sm text-slate-300 mb-1">Floor No.</label>
+                                <input type="number" id="floors" value="4" class="w-full premium-input rounded-xl px-4 py-3" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full mt-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2">
+                            <span>Calculate Value</span>
+                            <div id="btn-loader" class="loader hidden"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Output Panel -->
+                <div class="lg:col-span-3 h-full">
+
+                    <!-- Pre-calculation state -->
+                    <div id="empty-state" class="h-full premium-card rounded-3xl p-8 flex flex-col items-center justify-center text-center border border-dashed border-slate-600" data-aos="fade-left">
+                        <i class="ph-duotone ph-chart-line-up text-6xl text-slate-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-slate-300">Awaiting Details</h3>
+                        <p class="text-slate-500 max-w-sm mt-2">Enter property specifications on the left to instantly generate a comprehensive AI valuation report.</p>
+                    </div>
+
+                    <!-- Post-calculation state (Hidden by default) -->
+                    <div id="result-state" class="h-full hidden flex-col gap-6" data-aos="fade-left">
+
+                        <!-- Top Value Card -->
+                        <div class="premium-card rounded-3xl p-8 border-t-4 border-emerald-500">
+                            <p class="text-emerald-400 font-medium text-sm tracking-widest uppercase mb-2">AI Estimated Value</p>
+                            <h2 id="predicted-price" class="text-5xl font-bold text-white mb-6">₹ 0</h2>
+
+                            <!-- Progress Bar for Range -->
+                            <div class="relative w-full h-3 bg-slate-700 rounded-full mb-3">
+                                <div class="absolute left-[15%] right-[15%] h-full bg-emerald-500 rounded-full shadow-[0_0_10px_#10b981]"></div>
+                                <div class="absolute left-[50%] top-1/2 transform -translate-y-1/2 -translate-x-1/2 w-5 h-5 bg-white rounded-full border-4 border-emerald-500 shadow-lg"></div>
+                            </div>
+
+                            <div class="flex justify-between text-sm text-slate-400">
+                                <span id="price-min">Min: ₹0</span>
+                                <span class="text-white font-medium bg-slate-800 px-3 py-1 rounded-lg">Confidence: <span id="confidence-score" class="text-emerald-400">0%</span></span>
+                                <span id="price-max">Max: ₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Chart Card -->
+                        <div class="premium-card rounded-3xl p-6 flex-grow">
+                            <h3 class="text-lg font-semibold mb-4 text-slate-200">Key Price Drivers (Impact Analysis)</h3>
+                            <div class="relative h-48 w-full">
+                                <canvas id="driversChart"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" id="stats-container">
+                <div data-aos="fade-up" data-aos-delay="0">
+                    <p class="text-4xl font-bold text-emerald-600 mb-2"><span class="counter" data-target="8500">0</span>+</p>
+                    <p class="text-slate-500 font-medium">Properties Listed</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-4xl font-bold text-emerald-600 mb-2"><span class="counter" data-target="6200">0</span>+</p>
+                    <p class="text-slate-500 font-medium">Happy Clients</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-4xl font-bold text-emerald-600 mb-2"><span class="counter" data-target="150">0</span>+</p>
+                    <p class="text-slate-500 font-medium">Awards Won</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-4xl font-bold text-emerald-600 mb-2"><span class="counter" data-target="2500">0</span>+</p>
+                    <p class="text-slate-500 font-medium">Trusted Agents</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 px-6 lg:px-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Why Choose Us</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">We blend traditional real estate expertise with modern technology to provide you an unparalleled experience.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Benefit Card 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="ph-fill ph-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">AI Driven Insights</h3>
+                    <p class="text-slate-600">Our machine learning models analyze millions of data points to ensure you never overpay or underprice.</p>
+                </div>
+
+                <!-- Benefit Card 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="ph-fill ph-shield-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">100% Transparency</h3>
+                    <p class="text-slate-600">No hidden fees or misleading pictures. We provide complete documentation and verified property details.</p>
+                </div>
+
+                <!-- Benefit Card 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="ph-fill ph-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Dedicated Support</h3>
+                    <p class="text-slate-600">Our team of expert agents is available 24/7 to guide you through site visits, legal work, and registration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Properties -->
+    <section id="properties" class="py-20 px-6 lg:px-16 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-12" data-aos="fade-up">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Premium Listings</h2>
+                    <p class="text-slate-500">Explore handpicked luxury properties in top locations.</p>
+                </div>
+                <a href="#" class="hidden md:block text-emerald-600 font-semibold hover:text-emerald-700">View All Listings &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="property-card bg-white rounded-3xl overflow-hidden border border-slate-200 cursor-pointer" data-aos="fade-up" data-aos-delay="0">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Villa" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-slate-900 px-3 py-1 rounded-full text-xs font-bold">FOR SALE</div>
+                        <div class="absolute bottom-4 left-4 text-white text-2xl font-bold drop-shadow-lg">₹ 3.45 Cr</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Sea View Heights</h3>
+                        <p class="text-slate-500 text-sm mb-4"><i class="ph ph-map-pin mr-1"></i> Bandra West, Mumbai</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-slate-600 text-sm font-medium">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-bed text-emerald-500"></i> 4 Beds</span>
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-bathtub text-emerald-500"></i> 4 Baths</span>
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-squares-four text-emerald-500"></i> 3200 sqft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="property-card bg-white rounded-3xl overflow-hidden border border-slate-200 cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Apartment" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-slate-900 px-3 py-1 rounded-full text-xs font-bold">FOR RENT</div>
+                        <div class="absolute bottom-4 left-4 text-white text-2xl font-bold drop-shadow-lg">₹ 85,000 / mo</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Skyline Penthouse</h3>
+                        <p class="text-slate-500 text-sm mb-4"><i class="ph ph-map-pin mr-1"></i> Whitefield, Bangalore</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-slate-600 text-sm font-medium">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-bed text-emerald-500"></i> 3 Beds</span>
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-bathtub text-emerald-500"></i> 3 Baths</span>
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-squares-four text-emerald-500"></i> 2100 sqft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="property-card bg-white rounded-3xl overflow-hidden border border-slate-200 cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="House" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-slate-900 px-3 py-1 rounded-full text-xs font-bold">FOR SALE</div>
+                        <div class="absolute bottom-4 left-4 text-white text-2xl font-bold drop-shadow-lg">₹ 1.80 Cr</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Green Valley Villa</h3>
+                        <p class="text-slate-500 text-sm mb-4"><i class="ph ph-map-pin mr-1"></i> Viman Nagar, Pune</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-slate-600 text-sm font-medium">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-bed text-emerald-500"></i> 3 Beds</span>
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-bathtub text-emerald-500"></i> 2 Baths</span>
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-squares-four text-emerald-500"></i> 1800 sqft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="bg-slate-900 pt-20 pb-10 px-6 lg:px-16 text-white border-t-8 border-emerald-500">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 mb-16">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">Start Your Journey.</h2>
+                <p class="text-slate-400 mb-8 max-w-md">Leave your details and our property experts will get in touch to assist you in finding your dream space.</p>
+
+                <div class="space-y-4 text-slate-300">
+                    <p class="flex items-center gap-3"><i class="ph-fill ph-envelope-simple text-emerald-400 text-xl"></i> contact@vantagehomes.com</p>
+                    <p class="flex items-center gap-3"><i class="ph-fill ph-phone text-emerald-400 text-xl"></i> +91 920 455 6789</p>
+                    <p class="flex items-center gap-3"><i class="ph-fill ph-map-pin text-emerald-400 text-xl"></i> BKC, Mumbai, India</p>
+                </div>
+            </div>
+
+            <div class="premium-card rounded-2xl p-6">
+                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Request Submitted!');">
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1">Full Name</label>
+                        <input type="text" class="w-full premium-input rounded-lg px-4 py-2" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1">Email Address</label>
+                        <input type="email" class="w-full premium-input rounded-lg px-4 py-2" placeholder="john@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1">Message</label>
+                        <textarea rows="3" class="w-full premium-input rounded-lg px-4 py-2" placeholder="I am looking for a property in..."></textarea>
+                    </div>
+                    <button class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-lg transition-colors">Send Request</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+            <p>&copy; 2026 Vantage Homes. Powered by AI Valuation.</p>
+            <div class="flex gap-4 mt-4 md:mt-0 text-2xl">
+                <i class="ph-fill ph-instagram-logo hover:text-white cursor-pointer transition-colors"></i>
+                <i class="ph-fill ph-twitter-logo hover:text-white cursor-pointer transition-colors"></i>
+                <i class="ph-fill ph-linkedin-logo hover:text-white cursor-pointer transition-colors"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- AOS Animation script initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100
+        });
+
+        // Global Chart variable to destroy/recreate
+        let myChart = null;
+
+        // Animated Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // The lower the slower
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Intersection Observer to trigger counters when visible
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                animateCounters();
+                observer.disconnect();
+            }
+        });
+        observer.observe(document.getElementById('stats-container'));
+
+        // Form Submit & API Call Logic
+        document.getElementById('prediction-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Show Loader, Hide text
+            const btnLoader = document.getElementById('btn-loader');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const btnText = submitBtn.querySelector('span');
+
+            btnLoader.classList.remove('hidden');
+            btnText.classList.add('hidden');
+
+            // Collect Data
+            const payload = {
+                city: document.getElementById('city').value,
+                area: document.getElementById('area').value,
+                age: document.getElementById('age').value,
+                bhk: document.getElementById('bhk').value,
+                bathrooms: document.getElementById('bathrooms').value,
+                floors: document.getElementById('floors').value,
+            };
+
+            try {
+                // In production, point this to your actual Flask backend URL if separated.
+                // Currently set up to call the relative /predict route from the template.
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if(data.success) {
+                    // Hide Empty State, Show Result State
+                    document.getElementById('empty-state').classList.add('hidden');
+                    document.getElementById('result-state').classList.remove('hidden');
+                    document.getElementById('result-state').classList.add('flex');
+
+                    // Update UI Elements
+                    document.getElementById('predicted-price').innerText = data.predicted_price_formatted;
+                    document.getElementById('price-min').innerText = "Min: " + data.min_price_formatted;
+                    document.getElementById('price-max').innerText = "Max: " + data.max_price_formatted;
+                    document.getElementById('confidence-score').innerText = data.confidence;
+
+                    // Render Chart.js
+                    renderDriversChart(data.drivers);
+                } else {
+                    alert("Error calculating price. Please check inputs.");
+                }
+
+            } catch (error) {
+                console.error("API Error:", error);
+                alert("Failed to connect to the prediction server. Ensure Flask is running.");
+            } finally {
+                // Revert button state
+                btnLoader.classList.add('hidden');
+                btnText.classList.remove('hidden');
+            }
+        });
+
+        // Render Chart.js Horizontal Bar
+        function renderDriversChart(driversData) {
+            const ctx = document.getElementById('driversChart').getContext('2d');
+
+            // Destroy existing chart to prevent overlap
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            const labels = driversData.map(d => d.label);
+            const dataValues = driversData.map(d => d.value);
+            const bgColors = driversData.map(d => d.color);
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Impact Percentage',
+                        data: dataValues,
+                        backgroundColor: bgColors,
+                        borderRadius: 4,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', // Makes it horizontal
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let val = context.raw;
+                                    return val > 0 ? `+${val}% Impact` : `${val}% Impact`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#e2e8f0', font: { family: 'Outfit', size: 13 } }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
